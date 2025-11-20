@@ -21,7 +21,7 @@ public record GPU(String model, String requiredMotherboardInterface, RAM ram, St
     @Override
     public double price(){
 
-        return 0;
+        return price;
     }
     // TODO 2.1: Override the price() method
 
