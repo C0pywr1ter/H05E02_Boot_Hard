@@ -25,7 +25,7 @@ public record PC(Motherboard motherboard, CPU cpu, GPU gpu, PSU psu, RAM ram) {
 
     public double calculateTotalPrice() {
 
-        return ram.price() + gpu.price() + cpu().price() + motherboard.price();
+        return ram.price() + gpu.price() + cpu().price() + motherboard.price() + psu.price();
     }
 
     private boolean isPSUCompatibleWithGPU() {
