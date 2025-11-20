@@ -94,7 +94,7 @@ public record PC(Motherboard motherboard, CPU cpu, GPU gpu, PSU psu, RAM ram) {
             System.out.println("Could not start the computer, because " + e.getClass() + "was thrown.");
             System.out.println("Failure reason: " + e.getMessage());
         }
-        System.out.println("Boot status: bootString");
+        System.out.println("Boot status: " + boot());
         System.out.println("The computer started successfully.");
     }
 
