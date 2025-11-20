@@ -91,7 +91,7 @@ public record PC(Motherboard motherboard, CPU cpu, GPU gpu, PSU psu, RAM ram) {
             bootString = boot();
         }
         catch (BootFailedException e){
-            System.out.println("Boot status: FAILURE");
+            System.out.print("Boot status: FAILURE");
             System.out.print(" Could not start the computer, because " + e.getClass().getSimpleName() + " was thrown.");
             System.out.print(" Failure reason: " + e.getMessage());
             return;
