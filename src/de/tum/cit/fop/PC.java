@@ -62,25 +62,25 @@ public record PC(Motherboard motherboard, CPU cpu, GPU gpu, PSU psu, RAM ram) {
         if(!isEnoughPower()){
             throw new NotEnoughPowerException();
         }
-        if(!isPSUCompatibleWithGPU()){
-            System.out.println("Connector type not found, the supported PSU connector types are: "
+        if(!isPSUCompatibleWithGPU()) {
+
+            throw new MissingConnectorException("Connector type not found, the supported PSU connector types are: "
                     + psu.connectorTypes() + "\nBut GPU connector type is: " + gpu.connectorType());
-            throw new MissingConnectorException();
         }
         if(!isRAMCompatibleWithMotherboard()){
-            System.out.println("Detected incompatible devices, the supported RAM technology is: "
+
+            throw new UnsupportedDeviceException("Detected incompatible devices, the supported RAM technology is: "
                     + motherboard.supportedRAMTechnology() + "\nBut actual is: " + ram.technology());
-            throw new UnsupportedDeviceException();
         }
         if(!isGPUCompatibleWithMotherboard()){
-            System.out.println("Detected incompatible devices, the supported GPU interface is: "
+
+            throw new UnsupportedDeviceException("Detected incompatible devices, the supported GPU interface is: "
                     + motherboard.supportedGPUInterface() + "\nBut actual is: " + gpu.requiredMotherboardInterface());
-            throw new UnsupportedDeviceException();
         }
         if(!isCPUCompatibleWithMotherboard()){
-            System.out.println("Detected incompatible devices, the supported CPU socket is: "
+
+            throw new UnsupportedDeviceException("Detected incompatible devices, the supported CPU socket is: "
                     + motherboard.supportedCPUSocket() + "\nBut actual is: " + cpu.socket());
-            throw new UnsupportedDeviceException();
         }
         return "SUCCESS";
     }
