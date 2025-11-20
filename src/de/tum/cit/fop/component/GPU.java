@@ -1,5 +1,7 @@
 package de.tum.cit.fop.component;
 
+import de.tum.cit.fop.exception.MissingRAMException;
+
 /**
  * @param model                        Represents the model of the GPU.
  * @param requiredMotherboardInterface Represents the supported GPU interface of the MotherBoard.
@@ -11,9 +13,16 @@ package de.tum.cit.fop.component;
 public record GPU(String model, String requiredMotherboardInterface, RAM ram, String connectorType,
                   int powerConsumption, double price) {
     public GPU {
+        if(ram == null){
+            throw new MissingRAMException();
+        }
         // TODO 2.1: Implement the compact constructor
     }
+    @Override
+    public double price(){
 
+        return 0;
+    }
     // TODO 2.1: Override the price() method
 
 }

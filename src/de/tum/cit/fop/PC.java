@@ -1,6 +1,7 @@
 package de.tum.cit.fop;
 
 import de.tum.cit.fop.component.*;
+import de.tum.cit.fop.exception.*;
 
 /**
  * @param motherboard Represents the MotherBoard component.
@@ -11,47 +12,90 @@ import de.tum.cit.fop.component.*;
  */
 public record PC(Motherboard motherboard, CPU cpu, GPU gpu, PSU psu, RAM ram) {
     public PC {
-        // TODO 2.2: Implement compact constructor
-
+       if(cpu == null){
+           throw new MissingCPUException();
+       }
+        if(gpu == null){
+            throw new MissingGPUException();
+        }
+        if(ram == null){
+            throw new MissingRAMException();
+        }
     }
 
     public double calculateTotalPrice() {
-        // TODO 2.3: Implement the method
-        return -1;
+
+        return ram.price() + gpu.price() + cpu().price();
     }
 
     private boolean isPSUCompatibleWithGPU() {
-        // TODO 2.4: Implement the method
+        if(psu.connectorTypes().contains(gpu.connectorType())){
+            return true;
+        }
         return false;
     }
 
     private boolean isRAMCompatibleWithMotherboard() {
-        // TODO 2.5: Implement the method
+        if(motherboard.supportedRAMTechnology().equals(ram.technology())){
+            return true;
+        }
         return false;
     }
 
     private boolean isGPUCompatibleWithMotherboard() {
-        // TODO 2.6: Implement the method
+        if(motherboard.supportedGPUInterface().equals(gpu.requiredMotherboardInterface()))return true;
         return false;
     }
 
     private boolean isCPUCompatibleWithMotherboard() {
-        // TODO 2.7: Implement the method
+        if(motherboard.supportedCPUSocket().equals(cpu.socket()))return true;
         return false;
     }
 
     private boolean isEnoughPower() {
-        // TODO 2.8: Implement the method
+        if(cpu.powerConsumption() + gpu().powerConsumption() + ram().powerConsumption() + motherboard.powerConsumption()
+                <= psu().wattage())return true;
         return false;
     }
 
     private String boot() {
-        // TODO 2.9: Implement the method and make sure to throw exceptions according to validity checks.
-        return null;
+        if(!isEnoughPower()){
+            throw new NotEnoughPowerException();
+        }
+        if(!isPSUCompatibleWithGPU()){
+            System.out.println("Connector type not found, the supported PSU connector types are: "
+                    + psu.connectorTypes() + "\nBut GPU connector type is: " + gpu.connectorType());
+            throw new MissingConnectorException();
+        }
+        if(!isRAMCompatibleWithMotherboard()){
+            System.out.println("Detected incompatible devices, the supported RAM technology is: "
+                    + motherboard.supportedRAMTechnology() + "\nBut actual is: " + ram.technology());
+            throw new UnsupportedDeviceException();
+        }
+        if(!isGPUCompatibleWithMotherboard()){
+            System.out.println("Detected incompatible devices, the supported GPU interface is: "
+                    + motherboard.supportedGPUInterface() + "\nBut actual is: " + gpu.requiredMotherboardInterface());
+            throw new UnsupportedDeviceException();
+        }
+        if(!isCPUCompatibleWithMotherboard()){
+            System.out.println("Detected incompatible devices, the supported CPU socket is: "
+                    + motherboard.supportedCPUSocket() + "\nBut actual is: " + cpu.socket());
+            throw new UnsupportedDeviceException();
+        }
+        return "SUCCESS";
     }
 
     public void start() {
-        // TODO 2.10: Implement the method and make sure to handle the exceptions properly.
+        try{
+            boot();
+        }
+        catch (BootFailedException e){
+            System.out.println("Boot status: bootString");
+            System.out.println("Could not start the computer, because " + e.getClass() + "was thrown.");
+            System.out.println("Failure reason: " + e.getMessage());
+        }
+        System.out.println("Boot status: bootString");
+        System.out.println("The computer started successfully.");
     }
 
     public static void main(String[] args) {
